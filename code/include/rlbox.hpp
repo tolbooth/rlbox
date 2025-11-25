@@ -963,6 +963,8 @@ private:
 public:
   tainted() = default;
   tainted(const tainted<T, T_Sbx>& p) = default;
+  tainted& operator=(const tainted&) = default;
+  tainted& operator=(tainted&&) = default;
 
   tainted(const tainted_volatile<T, T_Sbx>& p)
   {
@@ -1178,6 +1180,8 @@ private:
 
   tainted_volatile() = default;
   tainted_volatile(const tainted_volatile<T, T_Sbx>& p) = default;
+  tainted_volatile& operator=(const tainted_volatile&) = default;
+  tainted_volatile& operator=(tainted_volatile&&) = default;
 
 public:
   inline tainted<const T*, T_Sbx> operator&() const noexcept
